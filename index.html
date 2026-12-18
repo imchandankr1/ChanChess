@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♟️ Chess — Play vs Computer + Analysis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <h1><span>♜</span> CHESS <span>♞</span></h1>
+
+  <div class="layout">
+    <!-- LEFT: BOARD -->
+    <div class="board-area">
+      <div class="board-wrapper">
+        <div class="coords">a&nbsp; b&nbsp; c&nbsp; d&nbsp; e&nbsp; f&nbsp; g&nbsp; h</div>
+        <div class="board" id="chessBoard"></div>
+      </div>
+
+      <div class="status-bar">
+        <div class="turn" id="turnIndicator">Turn: <span id="turnText">White</span></div>
+        <button class="btn" id="newGameBtn">⟲ New Game</button>
+      </div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Play vs Computer</h2>
+
+        <label>Engine
+          <select id="playEngine">
+            <option value="stockfish">Stockfish (in-browser)</option>
+            <option value="maia" disabled>Maia (needs backend)</option>
+            <option value="lc0" disabled>Leela Chess Zero (needs backend)</option>
+          </select>
+        </label>
+
+        <label>Level / Rating
+          <select id="playLevel">
+            <option value="800">~800  (Beginner)</option>
+            <option value="1200">~1200 (Casual)</option>
+            <option value="1600" selected>~1600 (Club)</option>
+            <option value="2000">~2000 (Strong)</option>
+            <option value="2400">~2400 (Master)</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="playAsBlack">
+          Play as Black
+        </label>
+
+        <button class="btn primary" id="startPlayBtn">Start Playing vs Computer</button>
+        <button class="btn" id="stopPlayBtn" disabled>Stop Computer</button>
+      </section>
+
+      <section class="panel">
+        <h2>Analysis</h2>
+        <p class="hint">Available after the game ends (or anytime to analyze the current position).</p>
+
+        <label>Engine
+          <select id="analysisEngine">
+            <option value="stockfish">Stockfish</option>
+            <option value="maia">Maia</option>
+            <option value="lc0">Leela Chess Zero</option>
+          </select>
+        </label>
+
+        <label>Depth / Time
+          <select id="analysisDepth">
+            <option value="12">Depth 12 (fast)</option>
+            <option value="15" selected>Depth 15</option>
+            <option value="18">Depth 18</option>
+            <option value="20">Depth 20 (slow)</option>
+          </select>
+        </label>
+
+        <button class="btn primary" id="analyzeBtn">Analyze Position</button>
+
+        <div class="analysis-output" id="analysisOutput">
+          <em>No analysis yet.</em>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Game Info</h2>
+        <div class="info" id="gameInfo">
+          <div>Moves: <span id="moveCount">0</span></div>
+          <div>Last move: <span id="lastMove">—</span></div>
+          <div>Eval: <span id="evalDisplay">—</span></div>
+          <div>Backend: <span id="backendStatus">checking…</span></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
