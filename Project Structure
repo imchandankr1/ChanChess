@@ -1,0 +1,9 @@
+ChanChess/
+├── index.html
+├── style.css
+├── app.js
+├── stockfish.js            (download from stockfish.js release)
+├── stockfish.wasm          (download from stockfish.js release)
+└── backend/
+    ├── server.py
+    └── requirements.txt
